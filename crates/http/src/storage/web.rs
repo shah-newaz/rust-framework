@@ -440,7 +440,7 @@ async fn serve_file(request: axum::extract::Request, disk: &str, public: bool, t
     }
 }
 
-fn encode(path: &str) -> String {
+pub(super) fn encode(path: &str) -> String {
     path.split('/').map(encode_segment).collect::<Vec<_>>().join("/")
 }
 
